@@ -1,0 +1,58 @@
+{
+    "manifest_version": 3,
+    "name": "1% Project",
+    "version": "1.0.0",
+    "description": "Ngebunuh distraksi: tugas dulu, baru main.",
+    "icons": {
+        "16": "icons/16.png",
+        "48": "icons/48.png",
+        "128": "icons/128.png"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "1% Project"
+    },
+    "permissions": [
+        "storage",
+        "tabs",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "*://*.instagram.com/*",
+        "*://*.pinterest.com/*",
+        "*://*.tiktok.com/*",
+        "*://skuy.fun/*",
+        "*://v1.animasu.top/*",
+        "*://komiku.org/*"
+    ],
+    "background": {
+        "service_worker": "script/background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.instagram.com/*",
+                "*://*.pinterest.com/*",
+                "*://*.tiktok.com/*",
+                "*://skuy.fun/*",
+                "*://v1.animasu.top/*",
+                "*://komiku.org/*"
+            ],
+            "js": ["script/content.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["sound/alarm.mp3", "dist/output.css"],
+            "matches": [
+                "*://*.instagram.com/*",
+                "*://*.pinterest.com/*",
+                "*://*.tiktok.com/*",
+                "*://skuy.fun/*",
+                "*://v1.animasu.top/*",
+                "*://komiku.org/*"
+            ]
+        }
+    ]
+}
